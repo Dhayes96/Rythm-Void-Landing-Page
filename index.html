@@ -296,7 +296,7 @@ kbd{font-family:var(--ui);font-size:.8em;font-weight:800;color:var(--white);padd
 .story .eyebrow{color:var(--white);opacity:.86}
 .story__lines{list-style:none;margin:0;padding:0;display:grid;gap:22px;max-width:15ch;font-weight:900;color:var(--white);font-size:clamp(2.1rem,6.6vw,4.9rem);line-height:1.02;letter-spacing:-.02em}
 .story__lines b{color:var(--c1);font-weight:inherit}
-.story__lines .s b{display:block;color:var(--white);font-size:1.9em;line-height:.95}
+.story__lines .s b{display:block;margin-top:.12em;color:#ff8f86;font-size:1.18em;line-height:.95}
 .story__after{margin:34px 0 0;max-width:46ch}
 .wave{position:absolute;left:0;right:0;bottom:3vh;width:100%;height:110px;z-index:-1;pointer-events:none}
 .story:not(.live) .wave{display:none}
@@ -309,10 +309,9 @@ kbd{font-family:var(--ui);font-size:.8em;font-weight:800;color:var(--white);padd
 .live .story__lines li.gone{transform:translateY(-.35em)}
 .live .story__after{opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
 .live[data-at="4"] .story__after{opacity:1;visibility:visible}
-.live[data-at="3"] .film{filter:grayscale(1) brightness(.34)}
 .live[data-at="0"] .film{filter:brightness(.1)}
-.story .film--giant{opacity:0;transition:opacity .7s ease,filter 1.1s ease}
-.live[data-at="2"] .film--giant{opacity:1}
+.story :is(.film--giant,.film--wake){opacity:0;transition:opacity .7s ease,filter 1.1s ease}
+.live[data-at="3"] .film--giant,.live:is([data-at="2"],[data-at="4"]) .film--wake{opacity:1}
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .live .story__pin{align-items:flex-end;padding-bottom:clamp(150px,22vh,200px)}
   .wave{bottom:76px;height:84px}
@@ -430,7 +429,7 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
         </video>
         <button class="player__cover" id="trailerCover" type="button" hidden aria-label="Play the trailer">
           <span class="player__btn"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1 L13 7 L2 13 Z" fill="currentColor"/></svg></span>
-          <span class="player__label">Watch the trailer · 42 seconds</span>
+          <span class="player__label">Watch the trailer · 70 seconds</span>
         </button>
         <div class="player__end" id="trailerEnd" hidden>
           <p>Your turn.</p>
@@ -505,8 +504,8 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
       <div class="boss__copy">
         <p class="eyebrow rise">Something is in the way</p>
         <h2 id="boss-h" class="rise">Triarch</h2>
-        <p class="boss__sub rise">The Razor Emperor</p>
-        <p class="lede rise">Three blades, one crown, and it swings all of them in time. It watches your craft the whole fight. Every strike lands on the beat, so that is exactly when you hit back.</p>
+        <p class="boss__sub rise">The Basalt Regent</p>
+        <p class="lede rise">It broke this moon itself to close a gate, and it has guarded the pieces ever since. It watches your craft the whole fight. Every strike lands on the beat, so that is exactly when you hit back.</p>
         <p class="boss__more rise">It isn't the only one out here.</p>
         <div class="actions rise">
           <a class="btn btn--play" href="/play/" data-event="play_free_click" data-location="boss">Play free</a>
@@ -533,6 +532,9 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
       <div class="film" data-film="story" aria-hidden="true">
         <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/landing/story-p.webp"><img src="assets/landing/story-l.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
       </div>
+      <div class="film film--wake" data-film="wake" aria-hidden="true">
+        <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/landing/wake-p.webp"><img src="assets/landing/wake-l.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
+      </div>
       <div class="film film--giant" data-film="boss" aria-hidden="true">
         <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/landing/boss-p.webp"><img src="assets/landing/boss-l.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
       </div>
@@ -541,14 +543,14 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
       <div class="wrap">
         <h2 class="eyebrow" id="story-h">The Signal</h2>
         <ol class="story__lines">
-          <li>First, there was a <b>beat.</b></li>
-          <li>The stars lit up to <b>dance</b> to it.</li>
-          <li>Five giants were built to <b>play</b> it.</li>
-          <li class="s">Then the greatest one said: <b>Stop.</b></li>
-          <li>Out of the silence, one <b>tap.</b></li>
+          <li>Forty-one worlds vanished in one <b>hour.</b></li>
+          <li>Not destroyed. <b>Sealed.</b></li>
+          <li>Two hundred years later, a ship <b>woke up.</b></li>
+          <li class="s">Every guardian got the same order: <b>Stop that ship.</b></li>
+          <li>It has one <b>pilot.</b></li>
         </ol>
         <div class="story__after">
-          <p>That was you. The rest of the story plays inside the game: tap <b>The Signal</b> on the menu, sound on.</p>
+          <p>That’s you. The rest of the story plays inside the game: tap <b>The Signal</b> on the menu, sound on.</p>
           <div class="actions"><a class="btn btn--play" href="/play/" data-event="play_free_click" data-location="story">Play free</a></div>
         </div>
       </div>
@@ -745,7 +747,7 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
     var sec = doc.getElementById("story"), cv = doc.getElementById("wave");
     if (RM || !hasIO || !sec || !window.CSS || !CSS.supports("position", "sticky")) return;
     var li = sec.querySelectorAll(".story__lines li"), x = cv.getContext("2d"), at = -1, amp = 0, want = 0, on = false, raf = 0;
-    var AMP = [0.3, 0.6, 1, 0, 0.8], COL = ["#00f5ff", "#00f5ff", "#ffd23d", "#ffffff", "#00f5ff"];
+    var AMP = [0.35, 0.12, 0.5, 1, 0.8], COL = ["#00f5ff", "#ffd7a0", "#c58bff", "#ff8f86", "#00f5ff"];
     sec.classList.add("live");
     function pick() {
       var r = sec.getBoundingClientRect(), k = Math.max(0, Math.min(0.999, -r.top / (r.height - window.innerHeight))), n = Math.min(4, Math.floor(k * 5.2));
