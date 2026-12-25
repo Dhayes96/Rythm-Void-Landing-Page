@@ -26,7 +26,7 @@
      file. Both carry `location` and `page_path`:
 
        play_free_click     — hero, top_bar, trailer_head, trailer_end,
-                             how_to_play, boss, cta_band, story, feedback_card,
+                             how_to_play, boss, story, feedback_card,
                              footer, sticky_dock
        watch_trailer_click — the hero's Watch trailer button
        trailer_play        — first play of the trailer (location says
@@ -274,48 +274,37 @@ kbd{font-family:var(--ui);font-size:.8em;font-weight:800;color:var(--white);padd
   .boss::before{background:linear-gradient(180deg,var(--void) 0%,rgba(5,5,16,0) 14%,rgba(5,5,16,0) 34%,rgba(5,5,16,.86) 66%,var(--void) 100%)}
 }
 
-/* ============================= UNKNOWN ============================= */
-.unknown{text-align:center;overflow:hidden;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;place-items:center;--d:min(98vw,88vh,860px)}
-.unknown::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--d) * 3.6);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-2;border-radius:50%;
-  background:radial-gradient(closest-side,#000 0 27.4%,#fff3d6 27.9%,rgba(255,176,92,.62) 28.7%,rgba(255,120,120,.24) 34%,rgba(255,43,214,.09) 44%,transparent 68%)}
-.unknown::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--void) 0%,rgba(5,5,16,0) 16%,rgba(5,5,16,0) 84%,var(--void) 100%)}
-.unknown h2{font-size:clamp(1.55rem,5.6vw,3.5rem);max-width:11.5ch;margin-inline:auto}
-.unknown p{max-width:36ch;margin:20px auto 0;color:var(--text)}
-@media (max-width:899px){.unknown p:not(.eyebrow){font-size:.9rem;max-width:27ch;line-height:1.5;margin-top:14px}}
-.unknown .actions{justify-content:center}
-
-/* ========================= STORY: THE SIGNAL =========================
-   Plain, readable lines by default. With the script (and motion allowed)
-   the section pins and scrolling plays them one at a time. */
-.story{position:relative;isolation:isolate;background:var(--void)}
-.story__pin{position:relative;overflow:hidden;padding-block:var(--sec);isolation:isolate}
-.story .film{z-index:-3;transition:filter 1.1s ease}
-.story__shade{position:absolute;inset:0;z-index:-2;background:
-  linear-gradient(180deg,var(--void) 0%,rgba(5,5,16,.2) 24%,rgba(5,5,16,.2) 62%,var(--void) 100%),
-  linear-gradient(90deg,rgba(5,5,16,.82) 0%,rgba(5,5,16,.36) 52%,rgba(5,5,16,0) 82%)}
+/* ========================= THE SIGNAL =========================
+   One screen. The copy sits right, the shots are mirrored so their subject
+   sits left: the boss above it is the other way round. */
+.story{position:relative;isolation:isolate;overflow:hidden;background:var(--void);display:flex;align-items:center;min-height:min(100vh,860px);min-height:min(100svh,860px);padding-block:clamp(72px,10vw,120px)}
+.story .film{z-index:-5}
+.shot{opacity:0}
+.shot.on{opacity:1;z-index:-4;transition:opacity 1.4s ease}
+.shot.was{opacity:1}
+.story__shade{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,var(--void) 0%,rgba(5,5,16,0) 22%,rgba(5,5,16,0) 66%,var(--void) 100%)}
 .story .eyebrow{color:var(--white);opacity:.86}
-.story__lines{list-style:none;margin:0;padding:0;display:grid;gap:22px;max-width:15ch;font-weight:900;color:var(--white);font-size:clamp(2.1rem,6.6vw,4.9rem);line-height:1.02;letter-spacing:-.02em}
-.story__lines b{color:var(--c1);font-weight:inherit}
-.story__lines .s b{display:block;margin-top:.12em;color:#ff8f86;font-size:1.18em;line-height:.95}
-.story__after{margin:34px 0 0;max-width:46ch}
-.wave{position:absolute;left:0;right:0;bottom:3vh;width:100%;height:110px;z-index:-1;pointer-events:none}
+.story h2{text-transform:none;font-size:clamp(2.3rem,5.6vw,4.3rem);line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.story h2 b{color:var(--c1);font-weight:inherit}
+.story .lede{color:#dbe4f3}
+.story__more{margin:16px 0 0;color:#a9b5cc}
+.story__more em{font-style:normal;font-weight:700;color:var(--white);transition:color 1.2s ease}
+.story[data-at="2"] .story__more em{color:#ffd58a}
+.wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:96px;z-index:-1;pointer-events:none;opacity:.85}
 .story:not(.live) .wave{display:none}
-.live .story__pin{position:sticky;top:0;height:100vh;height:100svh;padding-block:0;display:flex;align-items:center}
-.live{height:460vh}
-.live .story__pin .wrap{display:grid}
-.live .story__lines{position:relative;display:grid;gap:0;min-height:4.2em;align-items:center}
-.live .story__lines li{grid-area:1/1;opacity:0;transform:translateY(.35em);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-.live .story__lines li.in{opacity:1;transform:none}
-.live .story__lines li.gone{transform:translateY(-.35em)}
-.live .story__after{opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
-.live[data-at="4"] .story__after{opacity:1;visibility:visible}
-.live[data-at="0"] .film{filter:brightness(.1)}
-.story :is(.film--giant,.film--wake){opacity:0;transition:opacity .7s ease,filter 1.1s ease}
-.live[data-at="3"] .film--giant,.live:is([data-at="2"],[data-at="4"]) .film--wake{opacity:1}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  .story .film :is(img,video){transform:scaleX(-1)}
+  .story .shot--eye :is(img,video){transform:none}          /* this one was filmed with its subject on the left */
+  .story__shade{background:
+    linear-gradient(180deg,var(--void) 0%,rgba(5,5,16,0) 22%,rgba(5,5,16,0) 66%,var(--void) 100%),
+    linear-gradient(270deg,rgba(5,5,16,.9) 0%,rgba(5,5,16,.62) 34%,rgba(5,5,16,0) 60%)}
+  .story__copy{max-width:470px;margin-left:auto}
+}
 @media (max-width:899px),(max-aspect-ratio:1/1){
-  .live .story__pin{align-items:flex-end;padding-bottom:clamp(150px,22vh,200px)}
-  .wave{bottom:76px;height:84px}
-  .story__shade{background:linear-gradient(180deg,var(--void) 0%,rgba(5,5,16,0) 18%,rgba(5,5,16,.1) 38%,rgba(5,5,16,.82) 72%,var(--void) 100%)}
+  .story{align-items:flex-end;min-height:min(94svh,900px);padding-bottom:clamp(96px,14vh,130px)}
+  .story__shade{background:linear-gradient(180deg,var(--void) 0%,rgba(5,5,16,0) 16%,rgba(5,5,16,0) 36%,rgba(5,5,16,.84) 64%,var(--void) 100%)}
+  .story__copy{max-width:560px}
+  .wave{height:74px;bottom:14px}
 }
 
 /* ============================= CONTACT ============================= */
@@ -349,9 +338,9 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
   .hero h1{font-size:3.6rem}.hero__copy{padding-top:64px;padding-bottom:26px}.hook{margin-top:14px;font-size:1.05rem}.hero .actions{margin-top:16px}.hero .actions .btn{flex:0 0 auto;min-height:48px}.hero .note{display:none}
   .boss{align-items:center;padding-block:40px 84px}.boss h2{font-size:3rem}.boss .lede{margin-top:12px;font-size:.95rem;line-height:1.5}.boss__more{margin-top:10px}
   .boss::before{background:linear-gradient(180deg,var(--void) 0%,rgba(5,5,16,0) 16%,rgba(5,5,16,0) 84%,var(--void) 100%),linear-gradient(90deg,rgba(5,5,16,.9) 0%,rgba(5,5,16,.5) 40%,rgba(5,5,16,0) 64%)}
-  .unknown{--d:400px;min-height:470px}.unknown h2{font-size:1.7rem}
-  .live .story__pin{align-items:center;padding-bottom:0}.story__lines{font-size:2.1rem}.story__after{margin-top:0}.live .story__lines{min-height:3.2em}
-  .dock{left:auto;background:none}.dock .btn{width:auto;min-height:46px}.wave{bottom:6px;height:60px}
+  .story{align-items:center;min-height:100svh;padding-block:40px 84px}.story h2{font-size:2.3rem}.story .lede{margin-top:12px;font-size:.95rem;line-height:1.5}.story__more{margin-top:8px;font-size:.92rem}.story__copy{max-width:360px;margin-left:auto}
+  .story .film :is(img,video){transform:scaleX(-1)}.story .shot--eye :is(img,video){transform:none}.story__shade{background:linear-gradient(180deg,var(--void) 0%,rgba(5,5,16,0) 16%,rgba(5,5,16,0) 80%,var(--void) 100%),linear-gradient(270deg,rgba(5,5,16,.92) 0%,rgba(5,5,16,.62) 40%,rgba(5,5,16,0) 66%)}
+  .dock{left:auto;background:none}.dock .btn{width:auto;min-height:46px}.wave{bottom:0;height:54px}
 }
 
 /* ---------- section reveals ---------- */
@@ -514,44 +503,29 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
     </div>
   </section>
 
-  <!-- ============================ 5. THE REST ============================ -->
-  <section class="band unknown" aria-labelledby="more-h">
-    <div class="wrap">
-      <p class="eyebrow rise" style="margin-bottom:14px">Past the last light</p>
-      <h2 id="more-h" class="rise">The song is longer than you think</h2>
-      <p class="rise">There are places the trailer doesn't show, and things out there that nobody talks about. The only way to see them is to keep the beat.</p>
-      <div class="actions rise">
-        <a class="btn btn--play" href="/play/" data-event="play_free_click" data-location="cta_band">Play free</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================== STORY: THE SIGNAL ====================== -->
+  <!-- ========================== 5. THE SIGNAL ==========================
+       What the game is, in a few lines, over three shots from inside it. They
+       take turns by themselves: nothing here is tied to scrolling. -->
   <section class="story" id="story" aria-labelledby="story-h">
-    <div class="story__pin">
-      <div class="film" data-film="story" aria-hidden="true">
-        <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/landing/story-p.webp"><img src="assets/landing/story-l.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
-      </div>
-      <div class="film film--wake" data-film="wake" aria-hidden="true">
-        <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/landing/wake-p.webp"><img src="assets/landing/wake-l.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
-      </div>
-      <div class="film film--giant" data-film="boss" aria-hidden="true">
-        <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/landing/boss-p.webp"><img src="assets/landing/boss-l.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
-      </div>
-      <div class="story__shade" aria-hidden="true"></div>
-      <canvas class="wave" id="wave" aria-hidden="true"></canvas>
-      <div class="wrap">
-        <h2 class="eyebrow" id="story-h">The Signal</h2>
-        <ol class="story__lines">
-          <li>Forty-one worlds vanished in one <b>hour.</b></li>
-          <li>Not destroyed. <b>Sealed.</b></li>
-          <li>Two hundred years later, a ship <b>woke up.</b></li>
-          <li class="s">Every guardian got the same order: <b>Stop that ship.</b></li>
-          <li>It has one <b>pilot.</b></li>
-        </ol>
-        <div class="story__after">
-          <p>That’s you. The rest of the story plays inside the game: tap <b>The Signal</b> on the menu, sound on.</p>
-          <div class="actions"><a class="btn btn--play" href="/play/" data-event="play_free_click" data-location="story">Play free</a></div>
+    <div class="film shot on" data-shot="wake" data-from="1.6" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/landing/wake-p.webp"><img src="assets/landing/wake-l.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
+    </div>
+    <div class="film shot" data-shot="story" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/landing/story-p.webp"><img src="assets/landing/story-l.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
+    </div>
+    <div class="film shot shot--eye" data-shot="eye" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/landing/eye-p.webp"><img src="assets/landing/eye-l.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
+    </div>
+    <div class="story__shade" aria-hidden="true"></div>
+    <canvas class="wave" id="wave" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="story__copy">
+        <p class="eyebrow rise">The Signal</p>
+        <h2 id="story-h" class="rise">A call woke your <b>ship.</b></h2>
+        <p class="lede rise">You’re the pilot. Cross five worlds, beat the giant guarding each one, and stay on the beat to make it through.</p>
+        <p class="story__more rise">Look closer, though. <em>There’s more out here than meets the eye.</em></p>
+        <div class="actions rise">
+          <a class="btn btn--play" href="/play/" data-event="play_free_click" data-location="story">Play free</a>
         </div>
       </div>
     </div>
@@ -742,31 +716,59 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
     size(); play(true);
   })();
 
-  /* ---------- the story: scrolling plays it, one line at a time ---------- */
+  /* ---------- The Signal: three shots take turns by themselves; only the one on screen plays ----------
+     Skipped for reduced motion (the first still stays). With data saver the stills take turns. */
   (function () {
-    var sec = doc.getElementById("story"), cv = doc.getElementById("wave");
-    if (RM || !hasIO || !sec || !window.CSS || !CSS.supports("position", "sticky")) return;
-    var li = sec.querySelectorAll(".story__lines li"), x = cv.getContext("2d"), at = -1, amp = 0, want = 0, on = false, raf = 0;
-    var AMP = [0.35, 0.12, 0.5, 1, 0.8], COL = ["#00f5ff", "#ffd7a0", "#c58bff", "#ff8f86", "#00f5ff"];
-    sec.classList.add("live");
-    function pick() {
-      var r = sec.getBoundingClientRect(), k = Math.max(0, Math.min(0.999, -r.top / (r.height - window.innerHeight))), n = Math.min(4, Math.floor(k * 5.2));
-      if (n === at) return;
-      at = n; sec.setAttribute("data-at", n); want = AMP[n];
-      for (var i = 0; i < li.length; i++) { li[i].classList.toggle("in", i === n); li[i].classList.toggle("gone", i < n); }
+    var sec = doc.getElementById("story"), cv = doc.getElementById("wave"), shots = sec ? sec.querySelectorAll(".shot") : [], n = shots.length;
+    if (RM || !hasIO || n < 2) return;
+    var save = navigator.connection && navigator.connection.saveData, tall = window.matchMedia("(max-aspect-ratio:1/1)");
+    var HOLD = 6800, FADE = 1500, at = 0, on = false, turn = 0, tidy = 0, raf = 0;
+    var AMP = [0.6, 0.3, 1], COL = ["#00f5ff", "#9ff4ff", "#c58bff"], amp = 0, x = cv.getContext("2d");
+    sec.classList.add("live"); sec.setAttribute("data-at", 0);
+    function film(i) {                                         /* the loop for a shot, fetched when its turn is near */
+      if (save) return null;
+      var box = shots[i], src = "assets/landing/" + box.getAttribute("data-shot") + (tall.matches ? "-p" : "-l") + ".mp4", v = box.querySelector("video");
+      if (v && v.getAttribute("src") === src) return v;
+      if (v) v.remove();
+      v = doc.createElement("video");
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.tabIndex = -1; v.setAttribute("aria-hidden", "true");
+      v.addEventListener("playing", function () { v.classList.add("on"); });
+      v.addEventListener("loadeddata", function () { if (i !== at) v.classList.add("on"); });   /* waiting for its turn: cover the still before anyone sees it */
+      v.src = src; box.appendChild(v);
+      return v;
+    }
+    function play(i) {
+      var v = film(i); if (!v) return;
+      if (!v.currentTime) { var from = +shots[i].getAttribute("data-from") || 0; if (from) try { v.currentTime = from; } catch (e) {} }   /* past the film's fade from black */
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    function rest(i, back) { var v = shots[i].querySelector("video"); if (!v) return; v.pause(); if (back) try { v.currentTime = 0; } catch (e) {} }
+    function next() {
+      var old = at; at = (at + 1) % n;
+      for (var i = 0; i < n; i++) { shots[i].classList.toggle("was", i === old); shots[i].classList.toggle("on", i === at); }
+      sec.setAttribute("data-at", at); play(at);
+      clearTimeout(tidy); tidy = setTimeout(function () { shots[old].classList.remove("was"); rest(old, true); film((at + 1) % n); }, FADE);
+      turn = setTimeout(next, HOLD);
     }
     function draw(now) {
       if (!on) return; raf = requestAnimationFrame(draw);
       var q = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
       if (cv.width !== Math.round(w * q)) { cv.width = Math.round(w * q); cv.height = Math.round(h * q); }
-      amp += (want - amp) * (want ? 0.06 : 0.3);
+      amp += (AMP[at] - amp) * 0.03;
       var t = now / 1000, b = 1 - (t / (60 / 96)) % 1;
       x.setTransform(q, 0, 0, q, 0, 0); x.clearRect(0, 0, w, h); x.beginPath();
-      for (var i = 0; i <= w; i += 3) { var z = i * 0.03 - t * 4, e = Math.sin(Math.PI * i / w), y = h / 2 + Math.sin(z) * Math.sin(z * 0.37 + 1) * h * 0.42 * amp * e * (0.6 + 0.4 * b); if (i) x.lineTo(i, y); else x.moveTo(i, y); }
-      x.lineJoin = "round"; x.strokeStyle = COL[at < 0 ? 0 : at]; x.globalAlpha = 0.22; x.lineWidth = 8; x.stroke(); x.globalAlpha = 0.95; x.lineWidth = 2.4; x.stroke();
+      for (var i = 0; i <= w; i += 3) { var z = i * 0.03 - t * 4, e = Math.sin(Math.PI * i / w), y = h / 2 + Math.sin(z) * Math.sin(z * 0.37 + 1) * h * 0.4 * amp * e * (0.6 + 0.4 * b); if (i) x.lineTo(i, y); else x.moveTo(i, y); }
+      x.lineJoin = "round"; x.strokeStyle = COL[at]; x.globalAlpha = 0.2; x.lineWidth = 8; x.stroke(); x.globalAlpha = 0.9; x.lineWidth = 2.2; x.stroke();
     }
-    new IntersectionObserver(function (en) { var v = en[en.length - 1].isIntersecting; if (v && !on) { on = true; raf = requestAnimationFrame(draw); } else if (!v) { on = false; cancelAnimationFrame(raf); } }).observe(sec);
-    window.addEventListener("scroll", pick, { passive: true }); window.addEventListener("resize", pick, { passive: true }); pick();
+    function go(v) {
+      v = v && !doc.hidden; if (v === on) return; on = v; clearTimeout(turn); cancelAnimationFrame(raf);
+      if (on) { play(at); turn = setTimeout(next, HOLD); raf = requestAnimationFrame(draw); setTimeout(function () { if (on) film((at + 1) % n); }, 2500); }
+      else for (var i = 0; i < n; i++) rest(i);
+    }
+    var seen = false;
+    new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; go(seen); }, { threshold: 0.08 }).observe(sec);
+    doc.addEventListener("visibilitychange", function () { go(seen); });
+    if (tall.addEventListener) tall.addEventListener("change", function () { if (on) play(at); });
   })();
 
   /* ---------- trailer: nothing loads until play; sound is the visitor's to switch ---------- */
