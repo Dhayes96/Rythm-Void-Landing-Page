@@ -25,10 +25,10 @@
      Custom events, sent by the delegated listener at the bottom of this
      file. Both carry `location` and `page_path`:
 
-       play_free_click     — hero, top_bar, trailer_head, trailer_end,
-                             how_to_play, boss, story, feedback_card,
-                             footer, sticky_dock
-       watch_trailer_click — the hero's Watch trailer button
+       play_free_click     — original, feedback_card, footer (the original game)
+       original_click      — the hero button that scrolls to it
+       tell_me_click       — trailer_end, questions
+       watch_trailer_click — hero, top_bar, sticky_dock
        trailer_play        — first play of the trailer (location says
                              which control started it)
        trailer_complete    — the trailer played to the end
@@ -75,23 +75,23 @@
 <!-- ============ OPEN GRAPH / SOCIAL ============ -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rhythm Void">
-<meta property="og:title" content="Rhythm Void — every tap keeps you alive">
-<meta property="og:description" content="Every beat keeps you alive, and the song is longer than you think. Play free in your browser.">
+<meta property="og:title" content="Rhythm Void: the new version is coming soon">
+<meta property="og:description" content="Fly at giants the size of cities. Your guns fire on the beat. Watch the new trailer.">
 <meta property="og:url" content="https://playrhythmvoid.com/">
-<meta property="og:image" content="https://playrhythmvoid.com/social-card.png">
+<meta property="og:image" content="https://playrhythmvoid.com/social-card.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rhythm Void: a silver saucer with a violet dome flying past a ringed planet, a ring of light closing on it">
+<meta property="og:image:alt" content="Rhythm Void: a silver saucer flying at Cubex, a machine the size of a city, above a moon">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rhythm Void — every tap keeps you alive">
-<meta name="twitter:description" content="Every beat keeps you alive, and the song is longer than you think. Play free in your browser.">
-<meta name="twitter:image" content="https://playrhythmvoid.com/social-card.png">
+<meta name="twitter:title" content="Rhythm Void: the new version is coming soon">
+<meta name="twitter:description" content="Fly at giants the size of cities. Your guns fire on the beat. Watch the new trailer.">
+<meta name="twitter:image" content="https://playrhythmvoid.com/social-card.png?v=3">
 
 <!-- No web fonts: the game uses the rounded system stack, so the landing
      page mirrors it. Three fewer requests, and the two surfaces match. -->
 
-<link rel="preload" as="image" href="assets/landing/hero-l.webp" media="(min-aspect-ratio:1/1)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/landing/hero-p.webp" media="(max-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/landing/next-hero-l.webp" media="(min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/landing/next-hero-p.webp" media="(max-aspect-ratio:1/1)" fetchpriority="high">
 <style>
 /* ===================================================================
    RHYTHM VOID — LANDING PAGE (Dec 2026, the 3D build)
@@ -170,7 +170,6 @@ h3{font-size:1rem;letter-spacing:.08em;text-transform:uppercase}
 .topbar nav a:not(.btn){color:var(--dim);text-decoration:none;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .topbar nav a:not(.btn):hover{color:var(--c1)}
 @media (max-width:899px){.topbar{display:none}}
-@media (max-width:899px){.trailer .head .btn,.js-dock .band .actions .btn--play,.js-dock .boss .btn--play,.js-dock .story .btn--play{display:none}}   /* the dock already carries Play free on phones */
 
 /* =============================== HERO ===============================
    A real camera inside the game's own 3D engine. The still paints first;
@@ -326,7 +325,7 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
 .foot nav a:hover{color:var(--c1)}
 .foot__fine{color:var(--dim);font-size:.78rem;margin:22px 0 0;opacity:.72}
 
-/* mobile dock: Play free, always within reach */
+/* mobile dock: the trailer, always within reach */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom,0px));
   background:linear-gradient(180deg,rgba(5,5,16,0),rgba(5,5,16,.92) 38%);transform:translateY(110%);transition:transform .35s ease;pointer-events:none}
 .dock.on{transform:none;pointer-events:auto}
@@ -342,6 +341,50 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
   .story .film :is(img,video){transform:scaleX(-1)}.story .shot--eye :is(img,video){transform:none}.story__shade{background:linear-gradient(180deg,var(--void) 0%,rgba(5,5,16,0) 16%,rgba(5,5,16,0) 80%,var(--void) 100%),linear-gradient(270deg,rgba(5,5,16,.92) 0%,rgba(5,5,16,.62) 40%,rgba(5,5,16,0) 66%)}
   .dock{left:auto;background:none}.dock .btn{width:auto;min-height:46px}.wave{bottom:0;height:54px}
 }
+
+
+/* =================== THE NEW VERSION (coming soon) =================== */
+.soon{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:9px 16px 9px 14px;border-radius:var(--pill);background:rgba(5,8,20,.62);border:1px solid rgba(255,255,255,.3);font-size:.8rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--white)}
+.soon i{width:9px;height:9px;border-radius:50%;background:#ffb84a;box-shadow:0 0 14px #ffb84a}
+.btn--main{color:#050510;background:linear-gradient(90deg,#ffe3a1,#ffb84a);box-shadow:0 0 26px rgba(255,184,74,.55)}
+.btn--main:hover,.btn--main:focus-visible{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 0 36px rgba(255,184,74,.75)}
+.six{display:grid;gap:var(--gap);margin-top:clamp(28px,5vw,48px);grid-template-columns:1fr}
+@media (min-width:700px){.six{grid-template-columns:1fr 1fr}}
+@media (min-width:1020px){.six{grid-template-columns:repeat(3,1fr)}}
+.six .tile{display:flex;flex-direction:column}.six .tile h3{font-size:1.08rem;letter-spacing:.03em}.six .tile p{font-size:1rem;color:#b3c0d8}
+.core{display:grid;gap:clamp(24px,4vw,48px);align-items:center}
+@media (min-width:900px){.core{grid-template-columns:1.25fr 1fr}}
+.core__pic{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:16/9;background:#03030c}
+.steps{list-style:none;counter-reset:n;margin:26px 0 0;padding:0;display:grid;gap:16px}
+.steps li{counter-increment:n;position:relative;padding-left:52px;color:#b3c0d8}
+.steps li::before{content:counter(n);position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#28e6ff;border:2px solid #28e6ff;box-shadow:0 0 14px rgba(40,230,255,.35)}
+.steps b{display:block;color:var(--white);font-size:1.08rem}
+.powers{display:grid;gap:12px;margin:clamp(30px,5vw,46px) 0 0;padding:0;list-style:none;grid-template-columns:1fr}
+@media (min-width:620px){.powers{grid-template-columns:1fr 1fr}}
+@media (min-width:1020px){.powers{grid-template-columns:repeat(4,1fr)}}
+.powers li{border-radius:var(--r);overflow:hidden;background:#07071a;border:1px solid color-mix(in srgb,var(--a) 45%,transparent)}
+.powers .film{position:relative;inset:auto;aspect-ratio:16/10}
+.powers b{display:block;padding:14px 16px 0;color:var(--white);font-size:1.12rem;font-weight:900;text-shadow:0 0 16px var(--a)}
+.powers span{display:block;padding:4px 16px 16px;color:#b3c0d8;font-size:.98rem;line-height:1.45}
+.giants{display:grid;gap:var(--gap);margin-top:clamp(28px,5vw,48px);grid-template-columns:1fr}
+@media (min-width:760px){.giants{grid-template-columns:repeat(6,1fr)}.giant{grid-column:span 2}.giant:nth-child(-n+2){grid-column:span 3}}
+.giant{margin:0;position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-soft);background:#03030c;aspect-ratio:16/10}
+.giant .film{position:absolute;inset:0}
+.giant::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,3,12,0) 42%,rgba(3,3,12,.9) 100%)}
+.giant figcaption{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:16px 20px 18px}
+.giant h3{font-size:clamp(1.25rem,2.6vw,1.8rem);letter-spacing:0;text-shadow:0 0 18px var(--a)}
+.giant p{margin:6px 0 0;color:#d4deef;font-size:1rem;line-height:1.4}
+.old{display:grid;gap:clamp(22px,4vw,44px);align-items:center;padding:clamp(22px,4vw,40px);border-radius:26px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(0,245,255,.08),rgba(255,43,214,.07))}
+@media (min-width:860px){.old{grid-template-columns:1fr 1.1fr}}
+.old__pic{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden}
+.ask{margin:clamp(24px,4vw,38px) 0 0;display:grid;gap:14px}
+@media (min-width:760px){.ask{grid-template-columns:1fr 1fr 1fr}}
+.ask div{padding:22px;border-radius:var(--r);background:rgba(10,10,28,.6);border:1px solid var(--line-soft)}
+.ask dt{color:var(--white);font-weight:900;font-size:1.08rem}.ask dd{margin:8px 0 0;color:#b3c0d8}
+.hero__light{display:none}
+@media (max-width:899px) and (max-aspect-ratio:1/1){.hero .film{inset:-14px -14px 42% -14px}.hero .film::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,rgba(5,5,16,0),var(--void))}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.hero .film{left:13%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}}
+@media (max-width:899px){.dock .btn{box-shadow:0 0 22px rgba(255,184,74,.45)}}
 
 /* ---------- section reveals ---------- */
 /* Content is visible by default. The script adds .js-reveal to <html> only when it
@@ -364,36 +407,34 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
 <div class="topbar" id="topbar">
   <a class="topbar__mark" href="#top">Rhythm Void</a>
   <nav aria-label="Primary">
-    <a href="#trailer">Trailer</a>
     <a href="#how-to-play">How it plays</a>
-    <a href="#story">About</a>
+    <a href="#bosses">Giants</a>
+    <a href="#original">The original</a>
     <a href="#feedback">Contact</a>
-    <a class="btn btn--play btn--sm" href="/play/" data-event="play_free_click" data-location="top_bar">Play free</a>
+    <a class="btn btn--main btn--sm" href="#trailer" data-trailer="top_bar" data-event="watch_trailer_click" data-location="top_bar">Watch trailer</a>
   </nav>
 </div>
 
 <main id="main">
 
   <!-- ============================ 1. HERO ============================
-       Filmed inside the game: the player's own craft, with rings closing on
-       it in time. The still is the first paint; the film loads after. -->
+       The new version, filmed inside the game. The still is the first paint;
+       the film loads after. It is not out: nothing here may say it can be
+       played, or that it is free. -->
   <header class="hero" id="top">
-    <div class="film" data-film="hero" aria-hidden="true">
-      <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/landing/hero-p.webp"><img src="assets/landing/hero-l.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async"></picture>
+    <div class="film" data-film="next-hero" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/landing/next-hero-p.webp"><img src="assets/landing/next-hero-l.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async"></picture>
     </div>
-    <canvas id="sky" aria-hidden="true"></canvas>
-    <div class="hero__light" id="light" aria-hidden="true"></div>
     <div class="hero__shade" aria-hidden="true"></div>
 
     <div class="wrap hero__copy">
-      <p class="kicker"><i></i>Free in your browser</p>
+      <p class="soon"><i></i>New version coming soon</p>
       <h1><span>Rhythm</span><span class="void">Void</span></h1>
-      <p class="hook">Every beat keeps you alive. <em>The song is longer than you think.</em></p>
+      <p class="hook">Fly at giants. Fire on the beat. <em>Take what they leave behind.</em></p>
       <div class="actions">
-        <a class="btn btn--play" href="/play/" data-event="play_free_click" data-location="hero">Play free</a>
-        <a class="btn btn--ghost" href="#trailer" data-trailer="hero" data-event="watch_trailer_click" data-location="hero"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1 L13 7 L2 13 Z" fill="currentColor"/></svg>Watch trailer</a>
+        <a class="btn btn--main" href="#trailer" data-trailer="hero" data-event="watch_trailer_click" data-location="hero"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1 L13 7 L2 13 Z" fill="currentColor"/></svg>Watch trailer</a>
+        <a class="btn btn--ghost" href="#original" data-event="original_click" data-location="hero">Play the original</a>
       </div>
-      <p class="note">No download. No account. Phone or desktop.</p>
     </div>
     <a class="scrollcue" href="#trailer" aria-label="Scroll to the trailer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7 L10 13 L16 7"/></svg></a>
   </header>
@@ -405,26 +446,25 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
     <div class="wrap">
       <div class="head rise">
         <div>
-          <p class="eyebrow">Gameplay trailer</p>
-          <h2 id="trailer-h">See how deep it goes</h2>
+          <p class="eyebrow">New gameplay trailer</p>
+          <h2 id="trailer-h">See what’s coming</h2>
         </div>
-        <a class="btn btn--play btn--sm" href="/play/" data-event="play_free_click" data-location="trailer_head">Play free</a>
       </div>
 
       <div class="player rise" id="player">
-        <video id="trailerVideo" playsinline controls preload="none" poster="assets/landing/trailer-poster.webp?v=2" width="1280" height="720" aria-label="Rhythm Void gameplay trailer">
-          <source src="assets/landing/rhythm-void-trailer.mp4?v=2" type="video/mp4">
-          Your browser can't play this video. <a href="assets/landing/rhythm-void-trailer.mp4?v=2">Download the trailer</a>.
+        <video id="trailerVideo" playsinline controls preload="none" poster="assets/landing/trailer-3d-poster.webp" width="1280" height="720" aria-label="Rhythm Void gameplay trailer">
+          <source src="assets/landing/rhythm-void-3d-trailer.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="assets/landing/rhythm-void-3d-trailer.mp4">Download the trailer</a>.
         </video>
         <button class="player__cover" id="trailerCover" type="button" hidden aria-label="Play the trailer">
           <span class="player__btn"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1 L13 7 L2 13 Z" fill="currentColor"/></svg></span>
-          <span class="player__label">Watch the trailer · 64 seconds</span>
+          <span class="player__label">Watch the trailer · 76 seconds</span>
         </button>
         <div class="player__end" id="trailerEnd" hidden>
-          <p>Your turn.</p>
+          <p>Coming soon.</p>
           <div class="row">
-            <a class="btn btn--play" href="/play/" data-event="play_free_click" data-location="trailer_end">Play free</a>
-            <button class="btn btn--ghost" type="button" id="trailerReplay">Watch again</button>
+            <button class="btn btn--main" type="button" id="trailerReplay">Watch again</button>
+            <a class="btn btn--ghost" href="mailto:playrhythmvoid@gmail.com?subject=Tell%20me%20when%20the%20new%20Rhythm%20Void%20is%20out" data-event="tell_me_click" data-location="trailer_end">Tell me when it’s out</a>
           </div>
         </div>
       </div>
@@ -443,62 +483,76 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
   <section class="band" id="how-to-play" aria-labelledby="how-h">
     <div class="wrap">
       <p class="eyebrow rise">How it plays</p>
-      <h2 id="how-h" class="rise">One tap. On the beat.</h2>
-      <p class="lede rise">Rings close in on your craft in time with the music. Tap as each one lands. Perfect hits restore your energy, misses drain it, and the song only gets faster.</p>
+      <h2 id="how-h" class="rise">You steer. The music shoots.</h2>
+      <p class="lede rise">Your guns fire on the beat and your enemies strike on it. Tap in time and you hit harder.</p>
 
-      <div class="tiles">
-        <figure class="tile rise">
-          <div class="tile__img"><div class="film" data-film="show-beat" data-one><img src="assets/landing/show-beat.webp" alt="Rhythm Void gameplay: glowing rings closing on the player's saucer above a cratered moon, with score and combo at the top." width="960" height="540" loading="lazy" decoding="async"></div></div>
-          <figcaption>
-            <p class="n">01</p>
-            <h3>Hit the beat</h3>
-            <p>Tap when the ring meets your craft. Simple to learn. Not simple to survive.</p>
-          </figcaption>
+      <div class="six">
+        <figure class="tile rise" style="--d:0s">
+          <div class="tile__img"><div class="film" data-film="next-beat" data-one><img src="assets/landing/next-beat.webp" alt="Gameplay: the saucer flying low over a moon, its guns hitting a formation of machines." width="960" height="540" loading="lazy" decoding="async"></div></div>
+          <figcaption><h3>Your guns fire on the beat</h3><p>Pick a record and it changes how your guns sound and shoot.</p></figcaption>
         </figure>
-        <figure class="tile rise" style="--d:.08s">
-          <div class="tile__img"><div class="film" data-film="show-power" data-one><img src="assets/landing/show-power.webp" alt="Rhythm Void gameplay: a spinning saw of light around the player's saucer cutting through incoming rings." width="960" height="540" loading="lazy" decoding="async"></div></div>
-          <figcaption>
-            <p class="n">02</p>
-            <h3>Take their power</h3>
-            <p>Every machine you beat leaves you something. Use it on the next one.</p>
-          </figcaption>
+        <figure class="tile rise" style="--d:0.08s">
+          <div class="tile__img"><div class="film" data-film="next-dodge" data-one><img src="assets/landing/next-dodge.webp" alt="Gameplay: the saucer rolling through a canyon of stone and lava while enemy fire goes past." width="960" height="540" loading="lazy" decoding="async"></div></div>
+          <figcaption><h3>Dodge everything</h3><p>Flick to roll. For a moment nothing can touch you.</p></figcaption>
         </figure>
-        <figure class="tile rise" style="--d:.16s">
-          <div class="tile__img"><div class="film" data-film="show-flight" data-one><img src="assets/landing/show-flight.webp" alt="Rhythm Void gameplay: the saucer racing down a tunnel in a moon refinery, trading fire with enemy fighters." width="960" height="540" loading="lazy" decoding="async"></div></div>
-          <figcaption>
-            <p class="n">03</p>
-            <h3>Fly the Hyperdrive</h3>
-            <p>Build the streak and the song throws you somewhere else. Steer. Shoot. Stay on time.</p>
-          </figcaption>
+        <figure class="tile rise" style="--d:0.16s">
+          <div class="tile__img"><div class="film" data-film="next-hyper" data-one><img src="assets/landing/next-hyper.webp" alt="Gameplay: the saucer racing through a blue tunnel of light between asteroids." width="960" height="540" loading="lazy" decoding="async"></div></div>
+          <figcaption><h3>Straight into Hyperdrive</h3><p>Beat a giant, fly through the gate, and the music takes you to the next one.</p></figcaption>
         </figure>
-      </div>
-
-      <ul class="controls rise">
-        <li><b>Phone</b> · tap anywhere</li>
-        <li><b>Desktop</b> · click, or press <kbd>Space</kbd></li>
-        <li><b>Headphones</b> · the rhythm is your best cue</li>
-      </ul>
-      <div class="actions rise">
-        <a class="btn btn--play" href="/play/" data-event="play_free_click" data-location="how_to_play">Play free</a>
       </div>
     </div>
   </section>
 
-  <!-- ============================ 4. ONE BOSS ============================ -->
-  <section class="boss" id="bosses" aria-labelledby="boss-h">
-    <div class="film" data-film="boss" role="img" aria-label="Triarch, a giant red and stone triangle with burning yellow eyes, three blades circling it.">
-      <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/landing/boss-p.webp"><img src="assets/landing/boss-l.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
-    </div>
+  <!-- ========================== 3b. THE CORES ========================== -->
+  <section class="band band--tight" id="powers" aria-labelledby="core-h">
     <div class="wrap">
-      <div class="boss__copy">
-        <p class="eyebrow rise">Something is in the way</p>
-        <h2 id="boss-h" class="rise">Triarch</h2>
-        <p class="boss__sub rise">The Basalt Regent</p>
-        <p class="lede rise">It broke this moon itself to close a gate, and it has guarded the pieces ever since. It watches your craft the whole fight. Every strike lands on the beat, so that is exactly when you hit back.</p>
-        <p class="boss__more rise">It isn't the only one out here.</p>
-        <div class="actions rise">
-          <a class="btn btn--play" href="/play/" data-event="play_free_click" data-location="boss">Play free</a>
+      <div class="core">
+        <div class="core__pic rise"><div class="film" data-film="next-core" data-one><img src="assets/landing/next-core.webp" alt="Inside the saucer: the Hex Saw core glowing on its stand, with a card that says what it does." width="960" height="540" loading="lazy" decoding="async"></div></div>
+        <div>
+          <p class="eyebrow rise">The cores</p>
+          <h2 id="core-h" class="rise">Beat it. Take it. Fly with it.</h2>
+          <ol class="steps rise">
+            <li><b>Beat a giant</b>Its core is yours to keep.</li>
+            <li><b>Look round your ship</b>Every core stands in the cockpit. Tap one to see what it does.</li>
+            <li><b>Tap again to equip</b>Your ship changes colour, and their power is in your hands.</li>
+          </ol>
         </div>
+      </div>
+      <ul class="powers">
+        <li class="rise" style="--a:#a6ff1e;--d:0s"><div class="film" data-film="next-fist" data-one><img src="assets/landing/next-fist.webp" alt="Gameplay: a giant machine fist smashing into Vanta Prism." width="960" height="540" loading="lazy" decoding="async"></div><b>Colossus</b><span>Cubex’s own hand comes down on whatever is in front of you.</span></li>
+        <li class="rise" style="--a:#28e6ff;--d:0.07s"><div class="film" data-film="next-saws" data-one><img src="assets/landing/next-saws.webp" alt="Gameplay: six spinning saws circling the saucer." width="960" height="540" loading="lazy" decoding="async"></div><b>Hex Saw</b><span>Six saws guard you, then go from one target to the next.</span></li>
+        <li class="rise" style="--a:#ff4030;--d:0.14s"><div class="film" data-film="next-spikes" data-one><img src="assets/landing/next-spikes.webp" alt="Gameplay: pillars of stone breaking a joint on Hexatron’s leg." width="960" height="540" loading="lazy" decoding="async"></div><b>Basalt Spikes</b><span>Stone rises under your target and goes straight through it.</span></li>
+        <li class="rise" style="--a:#b06bff;--d:0.21s"><div class="film" data-film="next-guard" data-one><img src="assets/landing/next-guard.webp" alt="Gameplay: the saucer inside a glowing crystal shell." width="960" height="540" loading="lazy" decoding="async"></div><b>Prism Guard</b><span>A crystal shell takes the hits and gives them back.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================ 4. THE GIANTS ============================ -->
+  <section class="band" id="bosses" aria-labelledby="boss-h">
+    <div class="wrap">
+      <p class="eyebrow rise">The giants</p>
+      <h2 id="boss-h" class="rise">Bosses the size of cities</h2>
+      <p class="lede rise">You don’t just shoot at them. You fly along their arms, under their legs and up to their faces.</p>
+      <div class="giants">
+        <figure class="giant rise" style="--a:#b6ff3c;--d:0s"><div class="film" data-film="next-cubex" data-one><img src="assets/landing/next-cubex.webp" alt="Cubex, a city-sized machine of dark cubes and green light, with the saucer in front of its chest." width="960" height="540" loading="lazy" decoding="async"></div><figcaption><h3>Cubex</h3><p>He was the mountain all along.</p></figcaption></figure>
+        <figure class="giant rise" style="--a:#4ff0ff;--d:0.08s"><div class="film" data-film="next-hexatron" data-one><img src="assets/landing/next-hexatron.webp" alt="Hexatron, a steel giant with glowing eyes and two saw blades, standing over a city." width="960" height="540" loading="lazy" decoding="async"></div><figcaption><h3>Hexatron</h3><p>A walking factory with saws for hands.</p></figcaption></figure>
+        <figure class="giant rise" style="--a:#ff5a3a;--d:0s"><div class="film" data-film="next-triarch" data-one><img src="assets/landing/next-triarch.webp" alt="Triarch, a huge red and stone triangle with burning eyes." width="960" height="540" loading="lazy" decoding="async"></div><figcaption><h3>Triarch</h3><p>Three faces, all watching you.</p></figcaption></figure>
+        <figure class="giant rise" style="--a:#a98bff;--d:0.08s"><div class="film" data-film="next-vanta" data-one><img src="assets/landing/next-vanta.webp" alt="Vanta Prism, a violet crystal the size of a tower with two bright eyes." width="960" height="540" loading="lazy" decoding="async"></div><figcaption><h3>Vanta Prism</h3><p>A mind inside a crystal.</p></figcaption></figure>
+        <figure class="giant rise" style="--a:#ffb84a;--d:0.16s"><div class="film" data-film="next-eclipse" data-one><img src="assets/landing/next-eclipse.webp" alt="Eclipse Sovereign, a giant violet eye in a gold lid in front of a black sun." width="960" height="540" loading="lazy" decoding="async"></div><figcaption><h3>Eclipse Sovereign</h3><p>When it opens its eye, move.</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== 4b. SOMETHING ELSE ========================== -->
+  <section class="band band--tight" id="on-board" aria-labelledby="else-h">
+    <div class="wrap">
+      <div class="core">
+        <div>
+          <p class="eyebrow rise" style="color:#7dff68">On board</p>
+          <h2 id="else-h" class="rise">There’s something else on this ship</h2>
+          <p class="lede rise">An old screen. An older game. We’re not saying where.</p>
+        </div>
+        <div class="core__pic rise"><div class="film" data-film="next-retro" data-one><img src="assets/landing/next-retro.webp" alt="A 1990s style pixel version of Rhythm Void on a curved old screen." width="960" height="540" loading="lazy" decoding="async"></div></div>
       </div>
     </div>
   </section>
@@ -524,19 +578,38 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
         <h2 id="story-h" class="rise">A call woke your <b>ship.</b></h2>
         <p class="lede rise">You’re the pilot. Cross five worlds, beat the giant guarding each one, and stay on the beat to make it through.</p>
         <p class="story__more rise">Look closer, though. <em>There’s more out here than meets the eye.</em></p>
-        <div class="actions rise">
-          <a class="btn btn--play" href="/play/" data-event="play_free_click" data-location="story">Play free</a>
-        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ========================== 6. THE ORIGINAL ==========================
+       The game that is live at /play/ today. It stays free; the new version is
+       a separate thing and is not out. -->
+  <section class="band band--tight" id="original" aria-labelledby="orig-h">
+    <div class="wrap">
+      <div class="old rise">
+        <div>
+          <p class="eyebrow">Out now</p>
+          <h2 id="orig-h">Play the original</h2>
+          <p class="lede">The first Rhythm Void runs in your browser, on phone or desktop. Rings close in on your craft; tap as each one lands. No download and no account.</p>
+          <div class="actions"><a class="btn btn--play" href="/play/" data-event="play_free_click" data-location="original">Play the original free</a></div>
+        </div>
+        <div class="old__pic"><div class="film" data-film="show-beat" data-one><img src="assets/landing/show-beat.webp" alt="The original Rhythm Void: glowing rings closing on the saucer above a cratered moon." width="960" height="540" loading="lazy" decoding="async"></div></div>
+      </div>
+      <dl class="ask">
+        <div class="rise"><dt>When is the new version out?</dt><dd>Soon. There’s no date yet.</dd></div>
+        <div class="rise" style="--d:.07s"><dt>Will it be free?</dt><dd>The new version isn’t a free release. Price and platforms will be announced before it’s out.</dd></div>
+        <div class="rise" style="--d:.14s"><dt>How will I know?</dt><dd><a href="mailto:playrhythmvoid@gmail.com?subject=Tell%20me%20when%20the%20new%20Rhythm%20Void%20is%20out" data-event="tell_me_click" data-location="questions">Email us</a> and we’ll tell you when it’s ready.</dd></div>
+      </dl>
     </div>
   </section>
 
   <!-- ========================== 9. CONTACT ========================== -->
   <section class="band band--tight" id="feedback" aria-labelledby="feedback-h">
     <div class="wrap">
-      <p class="eyebrow">Public Beta</p>
-      <h2 id="feedback-h">Send public beta feedback</h2>
-      <p class="lede">Public Beta — feedback helps shape the game. Bug reports, difficulty spikes, and "this boss feels unfair" notes all feed straight back into what ships next.</p>
+      <p class="eyebrow">Feedback</p>
+      <h2 id="feedback-h">Playing the original? Tell us</h2>
+      <p class="lede">Your feedback shapes both versions. Bug reports, difficulty spikes, and "this boss feels unfair" notes all feed straight back into what ships next.</p>
 
       <div class="actions">
         <a class="btn btn--ghost" href="mailto:playrhythmvoid@gmail.com?subject=Rhythm%20Void%20Public%20Beta%20Feedback" data-event="contact_email_click" data-location="feedback_cta">Send beta feedback</a>
@@ -548,8 +621,8 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
           <p>playrhythmvoid@gmail.com — tell me what happened, which stage you were on, and what device you were playing on.</p>
         </a>
         <a class="card rise" style="--accent:var(--c2)" href="/play/" data-event="play_free_click" data-location="feedback_card">
-          <h3>Play the latest build</h3>
-          <p>Always the current version — refresh to pick up new fixes and balance changes.</p>
+          <h3>Play the original</h3>
+          <p>Free in your browser. Refresh to pick up the newest fixes.</p>
         </a>
       </div>
     </div>
@@ -565,11 +638,11 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
       <nav aria-label="Footer">
         <a href="#trailer">Trailer</a>
         <a href="#how-to-play">How to play</a>
-        <a href="#story">About</a>
+        <a href="#bosses">Giants</a>
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/contact/">Contact</a>
-        <a href="/play/" data-event="play_free_click" data-location="footer">Play free</a>
+        <a href="/play/" data-event="play_free_click" data-location="footer">Play the original</a>
       </nav>
     </div>
     <p class="foot__fine">© <span id="yr">2026</span> Rhythm Void. Made for the browser. All names, art, and music are original to the game.</p>
@@ -577,7 +650,7 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
 </footer>
 
 <div class="dock" id="dock">
-  <a class="btn btn--play" href="/play/" data-event="play_free_click" data-location="sticky_dock">Play free</a>
+  <a class="btn btn--main" href="#trailer" data-trailer="sticky_dock" data-event="watch_trailer_click" data-location="sticky_dock">Watch trailer</a>
 </div>
 
 <script>
@@ -608,7 +681,7 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
 
   /* ---------- Play free stays in reach: bottom dock (phones), top bar (desktop) ---------- */
   if (hasIO && hero) {
-    root.classList.add("js-dock");
+    
     new IntersectionObserver(function (en) {
       var away = !en[0].isIntersecting;
       dock.classList.toggle("on", away); topbar.classList.toggle("on", away);
@@ -660,60 +733,6 @@ footer{border-top:1px solid var(--line-soft);padding:38px 0 110px}
     if (doc.readyState === "complete") begin(); else window.addEventListener("load", begin);
     doc.addEventListener("visibilitychange", function () { list.forEach(go); });
     if (tall.addEventListener) tall.addEventListener("change", function () { list.forEach(go); });
-  })();
-
-  /* ---------- hero: rings close on the craft in time, a light follows you ---------- */
-  (function () {
-    var sky = doc.getElementById("sky"), light = doc.getElementById("light"), film = hero && hero.querySelector(".film");
-    if (!hero || !sky || !sky.getContext) return;
-    var ctx = sky.getContext("2d"), W = 0, H = 0, R = 0, CX = 0, CY = 0, rings = [], t0 = performance.now(), running = false, raf = 0, visible = true;
-    var ptr = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, on: false }, lit = { x: 0, y: 0 }, lastRing = -9, ringN = 0, flash = 0;
-    var COLS = ["#00f5ff", "#ff2bd6", "#7dff68", "#ffd23d"], BAR = 60 / 153 * 4;      /* the trailer's tempo */
-    function size() {
-      var r = hero.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      W = r.width; H = r.height; sky.width = Math.round(W * dpr); sky.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      /* where the craft sits in the film, wherever the film is cropped */
-      var tall = W <= H, fw = tall ? 9 : 16, fh = tall ? 16 : 9, k = Math.max((W + 28) / fw, (H + 28) / fh);
-      CX = W / 2 + ((tall ? 0.5 : 0.7) - 0.5) * fw * k; CY = H / 2 + ((tall ? 0.31 : 0.49) - 0.5) * fh * k; R = (tall ? 0.45 : 0.245) * fw * k;
-      lit.x = CX; lit.y = CY;
-      if (!running) frame(performance.now());
-    }
-    function frame(now) {
-      var t = (now - t0) / 1000, i;
-      ptr.x += (ptr.tx - ptr.x) * 0.06; ptr.y += (ptr.ty - ptr.y) * 0.06;
-      var px = RM ? 0 : (0.5 - ptr.x) * 26, py = RM ? 0 : (0.5 - ptr.y) * 18, x = CX + px, y = CY + py;
-      ctx.clearRect(0, 0, W, H);
-      if (!RM) {
-        film.style.setProperty("--px", px.toFixed(1) + "px"); film.style.setProperty("--py", py.toFixed(1) + "px");
-        if (t - lastRing > BAR) { lastRing = t; rings.push({ t0: t, col: COLS[ringN++ % COLS.length] }); }
-        for (i = rings.length - 1; i >= 0; i--) {
-          var u = (t - rings[i].t0) / (BAR * 0.96);
-          if (u >= 1) { rings.splice(i, 1); flash = 1; continue; }
-          var rr = R + (Math.max(W, H) * 0.7) * (1 - u), a = Math.min(1, u * 2.5) * 0.8;
-          ctx.strokeStyle = rings[i].col; ctx.beginPath(); ctx.arc(x, y, rr, 0, 6.2832);
-          ctx.globalAlpha = a * 0.24; ctx.lineWidth = 10; ctx.stroke(); ctx.globalAlpha = a; ctx.lineWidth = 2.6; ctx.stroke();
-        }
-        if (flash > 0.02) { ctx.strokeStyle = "#ffffff"; ctx.globalAlpha = flash * 0.75; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(x, y, R * (1 + (1 - flash) * 0.16), 0, 6.2832); ctx.stroke(); flash *= 0.93; }
-      }
-      ctx.strokeStyle = "#ffffff"; ctx.globalAlpha = 0.26; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.2832); ctx.stroke(); ctx.globalAlpha = 1;
-      var lx = ptr.on ? ptr.x * W : x, ly = ptr.on ? ptr.y * H : y;
-      lit.x += (lx - lit.x) * 0.08; lit.y += (ly - lit.y) * 0.08;
-      light.style.setProperty("--lx", lit.x.toFixed(0) + "px"); light.style.setProperty("--ly", lit.y.toFixed(0) + "px");
-      if (running) raf = requestAnimationFrame(frame);
-    }
-    function play(on) { on = on && !RM && visible && !doc.hidden; if (on === running) return; running = on; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(frame); }
-    function point(cx, cy) { var r = hero.getBoundingClientRect(); ptr.tx = Math.max(0, Math.min(1, (cx - r.left) / r.width)); ptr.ty = Math.max(0, Math.min(1, (cy - r.top) / r.height)); ptr.on = true; }
-    function rest() { ptr.tx = 0.5; ptr.ty = 0.5; ptr.on = false; }
-    hero.addEventListener("pointermove", function (e) { if (e.pointerType !== "touch") point(e.clientX, e.clientY); }, { passive: true });
-    hero.addEventListener("pointerleave", rest, { passive: true });
-    hero.addEventListener("touchstart", function (e) { var p = e.touches[0]; if (p) point(p.clientX, p.clientY); }, { passive: true });
-    hero.addEventListener("touchmove", function (e) { var p = e.touches[0]; if (p) point(p.clientX, p.clientY); }, { passive: true });
-    hero.addEventListener("touchend", rest, { passive: true });
-    hero.addEventListener("touchcancel", rest, { passive: true });
-    var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(size, 120); }, { passive: true });
-    doc.addEventListener("visibilitychange", function () { play(true); });
-    if (hasIO) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; play(true); }, { threshold: 0.02 }).observe(hero);
-    size(); play(true);
   })();
 
   /* ---------- The Signal: three shots take turns by themselves; only the one on screen plays ----------
